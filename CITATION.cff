@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: If you use this formalisation, please cite it together with the paper.
+title: "Coherence from Cayley: the Agda formalisation"
+type: software
+authors:
+  - family-names: Aberlé
+    given-names: Corinthia Beatrix
+    affiliation: Carnegie Mellon University
+license: MIT
+date-released: 2026-12-22
+keywords:
+  - homotopy type theory
+  - Agda
+  - parametricity
+  - higher categories
+  - semi-simplicial types

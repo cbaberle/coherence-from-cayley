@@ -1,0 +1,47 @@
+# Checks the plain part of the development (src/Everything.agda) on every push.
+# The whole development needs 28 GB of memory, more than a free runner has.
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  AGDA_VERSION: "2.9.0"
+
+jobs:
+  plain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: No stray postulates, holes, or unsafe options
+        run: python3 src/tools/check_axioms.py
+
+      - name: Install Agda
+        run: |
+          mkdir -p "$HOME/agda"
+          curl -fsSL "https://github.com/agda/agda/releases/download/v${AGDA_VERSION}/Agda-v${AGDA_VERSION}-linux.tar.xz" \
+            | tar -xJ -C "$HOME/agda"
+          agda=$(find "$HOME/agda" -type f -name agda | head -n 1)
+          chmod +x "$agda"
+          dirname "$agda" >> "$GITHUB_PATH"
+          "$agda" --version
+
+      - name: Reuse what earlier runs have checked
+        uses: actions/cache@v4
+        with:
+          path: |
+            _build
+            src/.check
+          key: agda-${{ env.AGDA_VERSION }}-${{ github.sha }}
+          restore-keys: agda-${{ env.AGDA_VERSION }}-
+
+      - name: Check the plain part
+        run: python3 src/tools/check_all.py --root Everything --memory 13 --jobs 4

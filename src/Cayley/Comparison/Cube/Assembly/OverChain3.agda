@@ -1,0 +1,51 @@
+{-# OPTIONS --two-level --without-K --termination-depth=2 --lossy-unification #-}
+
+------------------------------------------------------------------------
+-- SST≤ N ≃ Dep≤ N for every N, over one input: the face (L, U, T′) that
+-- chain 3 supplies steps from level to level along the state's own edges.
+--
+-- With that input, chain 2's κ′ and N3 are proved at the face from chain 3,
+-- so all six inputs of LastLevel.Main are filled in.  Cube.Main reduces what
+-- is left to a step of chain 3's given triangles, and Chain3.Main supplies
+-- it.
+--
+--   Inst₃      over h, Chain3.Step59.HT₂ at every state: the first part of
+--              Chain3.ThirdFace.sup₂ one level up, moved along the state's
+--              edge steps, is sup₂ at the projected state; with
+--     κ′²      Chain2.Main.κ′₂ᵀ at f₂ and the step Chain3.Step59.sf₂ h;
+--     n3²      its level step at chain 1's κ₁ and κ′₁ᵀ
+--              (Chain2.Main.N3₂ᵀ);
+--     SST≃Dep  SST≤ ⌈ N ⌉ ≃ Dep≤ N for every outer N, by
+--              Assembly.OverChain2.Inst₂.
+------------------------------------------------------------------------
+
+module Cayley.Comparison.Cube.Assembly.OverChain3 where
+
+open import Cayley.Foundations.Prelude
+open import Cayley.Instances.SemiSimplicialTypes using (_<_ ; fzero ; Δ₊)
+open import Cayley.Comparison.CayleySide.TruncatedData using (Ob)
+open import Cayley.Correctness.Translation.Words using (ℕᵉ ; suc)
+import Cayley.Comparison.CayleySide.TruncatedTypes as SL
+import Cayley.Recursion.Step as RCo
+import Cayley.Comparison.Assembly.ConePeeling as ConePeeling
+import Cayley.Comparison.Assembly.ConeGraphs as ConeGraphs
+import Cayley.Comparison.Cube.Agreement.Main as Ag
+import Cayley.Comparison.Naturality.SecondPeel.BigConeTower as HT
+import Cayley.Comparison.DependentSide.Tower as D
+open import Cayley.Comparison.Model.Letters.Base using (ₑ3)
+import Cayley.Comparison.DependentSide.Tower as DepN
+import Cayley.Comparison.Cube.Chain1.LowerAgreement as GM9
+import Cayley.Comparison.Cube.Chain1.Main as GX2
+import Cayley.Comparison.Cube.Chain3.Step50 as GT5
+import Cayley.Comparison.Cube.Chain3.Step59 as E3
+import Cayley.Comparison.Cube.Chain2.Main as HB4
+import Cayley.Comparison.Cube.Assembly.OverChain2 as KI2
+
+module Inst₃ (σ : D.Thᵉ ₑ3 ₑ3)
+  (h : (k : ℕᵉ) (n : ℕ) (hn' : suc (ConePeeling.M k) < n) (X' : Ob (suc (ConePeeling.M k)) → Set) (F' : (a b : Ob (suc (ConePeeling.M k))) → SL.Δ≤ (suc (ConePeeling.M k)) a b → RCo.Fam (Ob (suc (ConePeeling.M k))) (λ a _ → X' a) a b) (φ' : (a b c : Ob (suc (ConePeeling.M k))) (g : SL.Δ≤ (suc (ConePeeling.M k)) b c) (f : SL.Δ≤ (suc (ConePeeling.M k)) a b) → F' a c (SL.Δ≤-comp (suc (ConePeeling.M k)) a b c g f) ≡ RCo.famcomp (Ob (suc (ConePeeling.M k))) (λ a _ → X' a) a b c (F' b c g) (F' a b f)) (t : (ConePeeling.AtData.Sm.Ftop k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ'))) (p : (ConePeeling.AtData.Sm.φtop k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ')) t) (w : (θ : Δ₊ (suc (ConePeeling.M k)) n) → Σ (X' fzero) ((ConePeeling.AtData.Qθ k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ')) θ t)) (nIc : (a : Ob (suc (ConePeeling.M k))) → ConeGraphs.Gr (ConePeeling.M k) n a fzero → ⊥) (nIT : (a : Ob (suc (suc (ConePeeling.M k)))) → ConeGraphs.Gr (suc (ConePeeling.M k)) n a fzero → ⊥) (cs : (π : (ConePeeling.AtData.Sm.AtTop.T⊤.Pc k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ')) t p k ((ConePeeling.AtData.Sm.B⊤.pr k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ')) k (ConePeeling.AtData.Sm.g⊤ k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ')))) → isContr ((ConePeeling.AtData.Sm.AtTop.T⊤.Rest k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ')) t p k (ConePeeling.AtData.Sm.g⊤ k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ')) π)) (cb : (π : (ConePeeling.AtData.Bg.AtTop.T⊤.Pc k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ')) (HT.Sp.AtD.AtL.t' k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ') t p w nIc nIT) (HT.Sp.AtD.AtL.p' k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ') t p w nIc nIT) (suc k) ((ConePeeling.AtData.Bg.B⊤.pr k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ')) (suc k) (ConePeeling.AtData.Bg.g⊤ k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ')))) → isContr ((ConePeeling.AtData.Bg.AtTop.T⊤.Rest k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ')) (HT.Sp.AtD.AtL.t' k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ') t p w nIc nIT) (HT.Sp.AtD.AtL.p' k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ') t p w nIc nIT) (suc k) (ConePeeling.AtData.Bg.g⊤ k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ')) π)) (λb : (ConePeeling.AtData.Bg.TS.Pc k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ')) (suc k) (ConePeeling.AtData.Bg.gs k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ'))) (nI : X' fzero → (a : Ob (suc (ConePeeling.M k))) → ConeGraphs.Gr (ConePeeling.M k) (suc (ConePeeling.M k)) a fzero → ⊥) (ν : (a : Ob (suc (ConePeeling.M k))) → ConeGraphs.Gr (ConePeeling.M k) (suc (ConePeeling.M k)) a fzero → ⊥) (cz : (θ : Δ₊ (suc (ConePeeling.M k)) n) → (π : (ConePeeling.AtData.Tp.AtTop.T⊤.Pc k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ')) ((ConePeeling.AtData.Ftx k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ')) (fst (w θ))) ((ConePeeling.AtData.φtx k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ')) (fst (w θ))) k ((ConePeeling.AtData.Tp.B⊤.pr k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ')) k (ConePeeling.AtData.Tp.g⊤ k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ')))) → isContr ((ConePeeling.AtData.Tp.AtTop.T⊤.Rest k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ')) ((ConePeeling.AtData.Ftx k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ')) (fst (w θ))) ((ConePeeling.AtData.φtx k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ')) (fst (w θ))) k (ConePeeling.AtData.Tp.g⊤ k n hn' X' F' φ' (Ag.Sp.AtD.hM k n hn' X' F' φ')) π)) → E3.Sp.AtD.AtW.HT₂ k n hn' X' F' φ' t p w nIc nIT cs cb λb nI ν cz σ)
+  where
+
+  SST≃Dep : (N : DepN.ℕᵉ) → SL.SST≤ DepN.⌈ N ⌉ ≃ DepN.Dep≤ N
+  SST≃Dep = KI2.Inst₂.SST≃Dep σ
+    (λ k n hn' X' F' φ' t p w nIc nIT cs cb λb nI ν cz → HB4.Sp.AtD.AtW.κ′₂ᵀ k n hn' X' F' φ' t p w nIc nIT cs cb λb nI ν cz σ (GT5.Sp.AtD.AtW.f₂ k n hn' X' F' φ' t p w nIc nIT cs cb λb nI ν cz σ) (E3.Sp.AtD.AtW.sf₂ k n hn' X' F' φ' t p w nIc nIT cs cb λb nI ν cz σ (h k n hn' X' F' φ' t p w nIc nIT cs cb λb nI ν cz)))
+    (λ k n hn' X' F' φ' t p w nIc nIT cs cb λb nI ν cz → HB4.Sp.AtD.AtW.N3₂ᵀ k n hn' X' F' φ' t p w nIc nIT cs cb λb nI ν cz σ (GT5.Sp.AtD.AtW.f₂ k n hn' X' F' φ' t p w nIc nIT cs cb λb nI ν cz σ) (E3.Sp.AtD.AtW.sf₂ k n hn' X' F' φ' t p w nIc nIT cs cb λb nI ν cz σ (h k n hn' X' F' φ' t p w nIc nIT cs cb λb nI ν cz)) (GM9.Sp.AtD.AtW.κ₁ k n hn' X' F' φ' t p w nIc nIT cs cb λb nI ν cz σ) (GX2.Sp.AtD.AtW.κ′₁ᵀ k n hn' X' F' φ' t p w nIc nIT cs cb λb nI ν cz σ))

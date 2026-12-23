@@ -1,0 +1,9 @@
+# What Agda has checked
+*.agdai
+_build/
+src/.check/
+
+# Python, macOS, and the web version
+__pycache__/
+.DS_Store
+html/
