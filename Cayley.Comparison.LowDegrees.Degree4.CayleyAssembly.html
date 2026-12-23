@@ -1,0 +1,31 @@
+<!DOCTYPE HTML>
+<html><head><meta charset="utf-8"><title>Cayley.Comparison.LowDegrees.Degree4.CayleyAssembly</title><link rel="stylesheet" href="Agda.css"></head><body><pre class="Agda"><a id="1" class="Symbol">{-#</a> <a id="5" class="Keyword">OPTIONS</a> <a id="13" class="Pragma">--without-K</a> <a id="25" class="Symbol">#-}</a>
+
+<a id="30" class="Comment">------------------------------------------------------------------------</a>
+<a id="103" class="Comment">-- SST≤ 4 is equivalent to level-1 data in degrees ≤ 3 with a type of</a>
+<a id="173" class="Comment">-- 4-simplices, each with a cone over ∂Δ⁴ and its 120 cubes.</a>
+<a id="234" class="Comment">--</a>
+<a id="237" class="Comment">--   SST≤4-Data2 : SST≤ 4 ≃ Data2₄</a>
+<a id="272" class="Comment">--</a>
+<a id="275" class="Comment">-- Degree4.TopDegree takes SST≤ 4 to level-1 data in degrees ≤ 3 with, at</a>
+<a id="349" class="Comment">-- each point of the top degree, a cone over ∂Δ⁴ whose cube at a flag is that</a>
+<a id="427" class="Comment">-- of the pointwise data transported along the associativity paths of</a>
+<a id="497" class="Comment">-- thinnings (Degree4.TransportedCones.ConeT; one proof for all flags,</a>
+<a id="568" class="Comment">-- Degree4.PlainCube.cubeT).  At the 120 closed flags the transports compute</a>
+<a id="645" class="Comment">-- away, and the cones are those of Degree4.TruncatedData2, with</a>
+<a id="710" class="Comment">-- Degree4.FlagCubes&#39;s cubes (Degree4.TransportedConesAgree).</a>
+<a id="772" class="Comment">------------------------------------------------------------------------</a>
+
+<a id="846" class="Keyword">module</a> <a id="853" href="Cayley.Comparison.LowDegrees.Degree4.CayleyAssembly.html" class="Module">Cayley.Comparison.LowDegrees.Degree4.CayleyAssembly</a> <a id="905" class="Keyword">where</a>
+
+<a id="912" class="Keyword">open</a> <a id="917" class="Keyword">import</a> <a id="924" href="Cayley.Foundations.Prelude.html" class="Module">Cayley.Foundations.Prelude</a>
+<a id="951" class="Keyword">open</a> <a id="956" class="Keyword">import</a> <a id="963" href="Cayley.Foundations.Equivalences.html" class="Module">Cayley.Foundations.Equivalences</a>
+<a id="995" class="Keyword">open</a> <a id="1000" class="Keyword">import</a> <a id="1007" href="Cayley.Comparison.LowDegrees.Degree2.html" class="Module">Cayley.Comparison.LowDegrees.Degree2</a> <a id="1044" class="Keyword">using</a> <a id="1050" class="Symbol">(</a><a id="1051" href="Cayley.Comparison.LowDegrees.Degree2.html#3030" class="Function">postE</a><a id="1056" class="Symbol">)</a>
+<a id="1058" class="Keyword">open</a> <a id="1063" class="Keyword">import</a> <a id="1070" href="Cayley.Comparison.CayleySide.TruncatedTypes.html" class="Module">Cayley.Comparison.CayleySide.TruncatedTypes</a> <a id="1114" class="Number">4</a> <a id="1116" class="Keyword">using</a> <a id="1122" class="Symbol">(</a><a id="1123" href="Cayley.Comparison.CayleySide.TruncatedTypes.html#2707" class="Function">SST≤</a><a id="1127" class="Symbol">)</a>
+<a id="1129" class="Keyword">open</a> <a id="1134" class="Keyword">import</a> <a id="1141" href="Cayley.Comparison.LowDegrees.Degree4.TruncatedData2.html" class="Module">Cayley.Comparison.LowDegrees.Degree4.TruncatedData2</a> <a id="1193" class="Keyword">using</a> <a id="1199" class="Symbol">(</a><a id="1200" href="Cayley.Comparison.LowDegrees.Degree4.TruncatedData2.html#2313" class="Function">Data2₄</a><a id="1206" class="Symbol">)</a>
+<a id="1208" class="Keyword">open</a> <a id="1213" class="Keyword">import</a> <a id="1220" href="Cayley.Comparison.LowDegrees.Degree4.TopDegree.html" class="Module">Cayley.Comparison.LowDegrees.Degree4.TopDegree</a> <a id="1267" class="Keyword">using</a> <a id="1273" class="Symbol">(</a><a id="1274" href="Cayley.Comparison.LowDegrees.Degree4.TopDegree.html#6269" class="Function">SST≤4-top</a><a id="1283" class="Symbol">)</a>
+<a id="1285" class="Keyword">open</a> <a id="1290" class="Keyword">import</a> <a id="1297" href="Cayley.Comparison.LowDegrees.Degree4.TransportedConesAgree.html" class="Module">Cayley.Comparison.LowDegrees.Degree4.TransportedConesAgree</a> <a id="1356" class="Keyword">using</a> <a id="1362" class="Symbol">(</a><a id="1363" href="Cayley.Comparison.LowDegrees.Degree4.TransportedConesAgree.html#56329" class="Function">coneBridge</a><a id="1373" class="Symbol">)</a>
+
+<a id="SST≤4-Data2"></a><a id="1376" href="Cayley.Comparison.LowDegrees.Degree4.CayleyAssembly.html#1376" class="Function">SST≤4-Data2</a> <a id="1388" class="Symbol">:</a> <a id="1390" href="Cayley.Comparison.CayleySide.TruncatedTypes.html#2707" class="Function">SST≤</a> <a id="1395" href="Cayley.Axioms.Basics.html#3609" class="Function Operator">≃</a> <a id="1397" href="Cayley.Comparison.LowDegrees.Degree4.TruncatedData2.html#2313" class="Function">Data2₄</a>
+<a id="1404" href="Cayley.Comparison.LowDegrees.Degree4.CayleyAssembly.html#1376" class="Function">SST≤4-Data2</a> <a id="1416" class="Symbol">=</a> <a id="1418" href="Cayley.Comparison.LowDegrees.Degree4.TopDegree.html#6269" class="Function">SST≤4-top</a> <a id="1428" href="Cayley.Axioms.Basics.html#4403" class="Function Operator">●</a> <a id="1430" href="Cayley.Foundations.Equivalences.html#2676" class="Function">Σ-fib</a> <a id="1436" class="Symbol">(λ</a> <a id="1439" href="Cayley.Comparison.LowDegrees.Degree4.CayleyAssembly.html#1439" class="Bound">L</a> <a id="1441" class="Symbol">→</a> <a id="1443" href="Cayley.Foundations.Equivalences.html#2676" class="Function">Σ-fib</a> <a id="1449" class="Symbol">(λ</a> <a id="1452" href="Cayley.Comparison.LowDegrees.Degree4.CayleyAssembly.html#1452" class="Bound">X</a> <a id="1454" class="Symbol">→</a> <a id="1456" href="Cayley.Comparison.LowDegrees.Degree2.html#3030" class="Function">postE</a> <a id="1462" class="Symbol">(</a><a id="1463" href="Cayley.Comparison.LowDegrees.Degree4.TransportedConesAgree.html#56329" class="Function">coneBridge</a> <a id="1474" href="Cayley.Comparison.LowDegrees.Degree4.CayleyAssembly.html#1439" class="Bound">L</a><a id="1475" class="Symbol">)))</a>
+</pre></body></html>

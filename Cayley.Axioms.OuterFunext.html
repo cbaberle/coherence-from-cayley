@@ -1,0 +1,24 @@
+<!DOCTYPE HTML>
+<html><head><meta charset="utf-8"><title>Cayley.Axioms.OuterFunext</title><link rel="stylesheet" href="Agda.css"></head><body><pre class="Agda"><a id="1" class="Symbol">{-#</a> <a id="5" class="Keyword">OPTIONS</a> <a id="13" class="Pragma">--two-level</a> <a id="25" class="Pragma">--without-K</a> <a id="37" class="Symbol">#-}</a>
+
+<a id="42" class="Comment">------------------------------------------------------------------------</a>
+<a id="115" class="Comment">-- Function extensionality for outer equality: the only postulate that is</a>
+<a id="189" class="Comment">-- special to the two-level modules.</a>
+<a id="226" class="Comment">--</a>
+<a id="229" class="Comment">-- Two-level type theory commonly assumes it for the outer level, with UIP</a>
+<a id="304" class="Comment">-- (Annenkov, Capriotti, Kraus and Sattler); the presheaf models validate it.</a>
+<a id="382" class="Comment">-- Coercions along paths built with it do not compute, so what is proved with</a>
+<a id="460" class="Comment">-- it is used propositionally (as outer equalities, or inner equivalences</a>
+<a id="534" class="Comment">-- built from them).  The plain modules do not import it: --two-level would</a>
+<a id="610" class="Comment">-- spread to them.</a>
+<a id="629" class="Comment">------------------------------------------------------------------------</a>
+
+<a id="703" class="Keyword">module</a> <a id="710" href="Cayley.Axioms.OuterFunext.html" class="Module">Cayley.Axioms.OuterFunext</a> <a id="736" class="Keyword">where</a>
+
+<a id="743" class="Keyword">open</a> <a id="748" class="Keyword">import</a> <a id="755" href="Agda.Primitive.html" class="Module">Agda.Primitive</a>
+<a id="770" class="Keyword">open</a> <a id="775" class="Keyword">import</a> <a id="782" href="Cayley.Axioms.OuterEquality.html" class="Module">Cayley.Axioms.OuterEquality</a>
+
+<a id="811" class="Keyword">postulate</a>
+  <a id="funextᶠ"></a><a id="823" href="Cayley.Axioms.OuterFunext.html#823" class="Postulate">funextᶠ</a> <a id="831" class="Symbol">:</a> <a id="833" class="Symbol">{</a><a id="834" href="Cayley.Axioms.OuterFunext.html#834" class="Bound">ℓ</a> <a id="836" href="Cayley.Axioms.OuterFunext.html#836" class="Bound">ℓ&#39;</a> <a id="839" class="Symbol">:</a> <a id="841" href="Agda.Primitive.html#800" class="Postulate">Level</a><a id="846" class="Symbol">}</a> <a id="848" class="Symbol">{</a><a id="849" href="Cayley.Axioms.OuterFunext.html#849" class="Bound">A</a> <a id="851" class="Symbol">:</a> <a id="853" href="Agda.Primitive.html#446" class="Primitive">Set</a> <a id="857" href="Cayley.Axioms.OuterFunext.html#834" class="Bound">ℓ</a><a id="858" class="Symbol">}</a> <a id="860" class="Symbol">{</a><a id="861" href="Cayley.Axioms.OuterFunext.html#861" class="Bound">B</a> <a id="863" class="Symbol">:</a> <a id="865" href="Cayley.Axioms.OuterFunext.html#849" class="Bound">A</a> <a id="867" class="Symbol">→</a> <a id="869" href="Agda.Primitive.html#446" class="Primitive">Set</a> <a id="873" href="Cayley.Axioms.OuterFunext.html#836" class="Bound">ℓ&#39;</a><a id="875" class="Symbol">}</a> <a id="877" class="Symbol">{</a><a id="878" href="Cayley.Axioms.OuterFunext.html#878" class="Bound">f</a> <a id="880" href="Cayley.Axioms.OuterFunext.html#880" class="Bound">g</a> <a id="882" class="Symbol">:</a> <a id="884" class="Symbol">(</a><a id="885" href="Cayley.Axioms.OuterFunext.html#885" class="Bound">a</a> <a id="887" class="Symbol">:</a> <a id="889" href="Cayley.Axioms.OuterFunext.html#849" class="Bound">A</a><a id="890" class="Symbol">)</a> <a id="892" class="Symbol">→</a> <a id="894" href="Cayley.Axioms.OuterFunext.html#861" class="Bound">B</a> <a id="896" href="Cayley.Axioms.OuterFunext.html#885" class="Bound">a</a><a id="897" class="Symbol">}</a>
+          <a id="909" class="Symbol">→</a> <a id="911" class="Symbol">((</a><a id="913" href="Cayley.Axioms.OuterFunext.html#913" class="Bound">a</a> <a id="915" class="Symbol">:</a> <a id="917" href="Cayley.Axioms.OuterFunext.html#849" class="Bound">A</a><a id="918" class="Symbol">)</a> <a id="920" class="Symbol">→</a> <a id="922" href="Cayley.Axioms.OuterFunext.html#878" class="Bound">f</a> <a id="924" href="Cayley.Axioms.OuterFunext.html#913" class="Bound">a</a> <a id="926" href="Cayley.Axioms.OuterEquality.html#373" class="Datatype Operator">≡ᶠ</a> <a id="929" href="Cayley.Axioms.OuterFunext.html#880" class="Bound">g</a> <a id="931" href="Cayley.Axioms.OuterFunext.html#913" class="Bound">a</a><a id="932" class="Symbol">)</a> <a id="934" class="Symbol">→</a> <a id="936" href="Cayley.Axioms.OuterFunext.html#878" class="Bound">f</a> <a id="938" href="Cayley.Axioms.OuterEquality.html#373" class="Datatype Operator">≡ᶠ</a> <a id="941" href="Cayley.Axioms.OuterFunext.html#880" class="Bound">g</a>
+</pre></body></html>
