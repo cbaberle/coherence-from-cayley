@@ -17,7 +17,8 @@ about the result:
 theorem of the paper that is formalised, with its number in the paper, and
 says which module proves it. The whole development can also be
 [browsed on the web](https://cbaberle.github.io/coherence-from-cayley/), with
-every name linked to its definition. The paper is in
+every name linked to its definition. The paper is
+[arXiv:2612.38271](https://arxiv.org/abs/2612.38271), and there is a copy in
 [`paper/`](paper/coherence-from-cayley.pdf).
 
 ## What is assumed
@@ -119,4 +120,17 @@ development of this size checkable.
 The code is under the [MIT licence](LICENSE), and the paper under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). To cite the
 formalisation, see [`CITATION.cff`](CITATION.cff), and please cite the paper as
-well.
+well:
+
+```bibtex
+@misc{Aberle2026Coherence,
+  author        = {Aberl{\'e}, Corinthia Beatrix},
+  title         = {Coherence from {Cayley}: A Solution to the Coherence Problem
+                   in Homotopy Type Theory (plus one axiom)},
+  year          = {2026},
+  eprint        = {2612.38271},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LO},
+  url           = {https://arxiv.org/abs/2612.38271}
+}
+```

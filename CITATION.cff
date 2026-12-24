@@ -14,3 +14,19 @@ keywords:
   - parametricity
   - higher categories
   - semi-simplicial types
+repository-code: "https://github.com/cbaberle/coherence-from-cayley"
+url: "https://cbaberle.github.io/coherence-from-cayley/"
+references:
+  - type: article
+    title: "Coherence from Cayley: A Solution to the Coherence Problem in Homotopy Type Theory (plus one axiom)"
+    authors:
+      - family-names: Aberlé
+        given-names: Corinthia Beatrix
+        affiliation: Carnegie Mellon University
+    year: 2026
+    journal: "arXiv preprint"
+    url: "https://arxiv.org/abs/2612.38271"
+    identifiers:
+      - type: other
+        value: "arXiv:2612.38271"
+        description: The paper that this formalisation accompanies
